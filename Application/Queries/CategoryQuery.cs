@@ -1,0 +1,1 @@
+public record CategoryQuery(Guid Id, string Name, DateOnly CreatedAt, IReadOnlyList<ProductQuery> Products);

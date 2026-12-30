@@ -1,0 +1,1 @@
+public record UpdateCategoryCommand(Guid id, string Name);

@@ -1,0 +1,1 @@
+public record CategorySummaryQuery(Guid Id, string Name, DateOnly CreatedAt);
