@@ -1,0 +1,1 @@
+public record CreateProductCommand(string Name, decimal Price, Guid CategoryId, string Description, int Stock);

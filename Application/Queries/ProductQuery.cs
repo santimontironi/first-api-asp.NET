@@ -1,0 +1,1 @@
+public record ProductQuery(Guid Id, string Name, string Description, decimal Price, int Stock, string CategoryName, DateOnly CreatedAt );

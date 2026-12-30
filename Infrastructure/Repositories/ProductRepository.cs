@@ -7,7 +7,7 @@ public sealed class ProductRepository(AppDbContext _context, ILogger<ProductRepo
     {
         try
         {
-            return await _context.Products.AsNoTracking()
+            return await _context.Products.AsNoTracking().Include(p => p.Category)
                 .FirstOrDefaultAsync(p => p.Id == id, ct);
         }
         catch (Exception ex)
@@ -21,7 +21,7 @@ public sealed class ProductRepository(AppDbContext _context, ILogger<ProductRepo
     {
         try
         {
-            return await _context.Products.AsNoTracking().ToListAsync(ct);
+            return await _context.Products.AsNoTracking().Include(p => p.Category).ToListAsync(ct);
         }
         catch (Exception ex)
         {
@@ -65,7 +65,10 @@ public sealed class ProductRepository(AppDbContext _context, ILogger<ProductRepo
         try
         {
             return await _context.Products.AsNoTracking()
-                .Where(p => p.Category.Id == categoryId)
+                .Where(p => p.CategoryId == categoryId)
+                // EF Core busca en Categories la fila cuyo Id coincide con el CategoryId del producto
+                // (relación definida en AppDbContext), hace un JOIN y la asigna en product.Category.
+                .Include(p => p.Category)
                 .ToListAsync(ct);
         }
         catch (Exception ex)

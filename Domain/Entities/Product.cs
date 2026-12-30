@@ -4,8 +4,11 @@ public sealed class Product
     public string Name { get; private set; }
     public decimal Price { get; private set; }
     public string Description { get; private set; }
-    public Category Category { get; private set; }
+    public Guid CategoryId { get; private set; } // para guardar: a qué categoría pertenece 
+    public Category? Category { get; private set; } // para leer: sus datos (nombre, etc.), con Include
     public int Stock { get; private set; }
+
+    public DateOnly CreatedAt { get; private set; }
 
     private Product(){}
 
@@ -39,13 +42,14 @@ public sealed class Product
         return Result.Ok();
     }
 
-    public Product(string name, decimal price, string description, int stock, Category category)
+    public Product(string name, decimal price, string description, int stock, Guid categoryId)
     {
         Id = Guid.NewGuid();
+        CreatedAt = DateOnly.FromDateTime(DateTime.Now);
         Name = name;
         Price = price;
         Description = description;
-        Category = category;
+        CategoryId = categoryId;
         Stock = stock;
     }
 }

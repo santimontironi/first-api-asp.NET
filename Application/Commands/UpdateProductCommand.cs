@@ -1,0 +1,1 @@
+public record UpdateProductCommand(Guid id, string Name, decimal Price, string Description, int Stock);

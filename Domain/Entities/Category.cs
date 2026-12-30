@@ -3,6 +3,8 @@ public sealed class Category
     public Guid Id { get; private set; }
     public string Name { get; private set; }
 
+    public DateOnly CreatedAt { get; private set; }
+
     private Category(){}
 
     public static Result ValidateCategory(string name)
@@ -29,6 +31,7 @@ public sealed class Category
     public Category(string name)
     {
         Id = Guid.NewGuid();
+        CreatedAt = DateOnly.FromDateTime(DateTime.Now);
         Name = name;
     }
 }
